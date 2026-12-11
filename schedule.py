@@ -3,8 +3,16 @@ from search_trees import BSTMap, AVLTreeMap
 
 
 class Schedule:
-    def __init__(self):
-        self.tree = BSTMap()
+    def __init__(self, backend="BST"):
+        self.backend = backend.upper()
+
+        if self.backend == "BST":
+            self.tree = BSTMap()
+        elif self.backend == "AVL":
+            self.tree = AVLTreeMap()
+        else:
+            raise ValueError("Backend must be BST or AVL.")
+
         self.rows_read = 0
 
     def load_csv(self, filename):
