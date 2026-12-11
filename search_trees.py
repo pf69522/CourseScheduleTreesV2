@@ -81,17 +81,20 @@ class BSTMap:
             yield from self._inorder_recursive(node.right)
 
     # ------------------------ HEIGHT ------------------------
-    # TODO: STUDENT IMPLEMENTATION REQUIRED
-    # Define height as:
-    #   -1 for an empty tree
-    #    0 for a tree with only a root node
-    #
-    # A correct, recursive implementation should compute
-    # the number of edges on the longest root-to-leaf path.
-    #
-    # def height(self):
-    #     """Return the height of the BST (students must implement)."""
-    #     pass
+
+    def height(self):
+        """Compute height from the actual child links."""
+        def subtree_height(node):
+            if node is None:
+                return -1
+
+            return 1 + max(
+                subtree_height(node.left),
+                subtree_height(node.right),
+            )
+
+        return subtree_height(self._root)
+    
     # ---------------------------------------------------------
 
 
@@ -230,20 +233,18 @@ class AVLTreeMap:
         return y
 
     # ------------------------ HEIGHT ------------------------
-    # TODO: STUDENT IMPLEMENTATION REQUIRED
-    # Students must compute the TRUE height of the AVL tree
-    # using a recursive approach similar to the BST version.
-    #
-    # You MUST ignore the stored node.height field for the
-    # final answer—recompute height based on subtree structure.
-    #
-    # Requirements:
-    #   - empty tree: height = -1
-    #   - root only: height = 0
-    #   - compute edges on deepest path
-    #
-    # def height(self):
-    #     """Return the height of the AVL tree (students must implement)."""
-    #     pass
+    
+    def height(self):
+        """Compute height from the actual child links."""
+        def subtree_height(node):
+            if node is None:
+                return -1
+
+            return 1 + max(
+                subtree_height(node.left),
+                subtree_height(node.right),
+            )
+
+        return subtree_height(self._root)
     # ---------------------------------------------------------
 
