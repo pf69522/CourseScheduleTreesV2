@@ -46,3 +46,5 @@ class Schedule:
             and (not catalog or item.catalog == catalog)
             and (not instructor or instructor in item.instructor.casefold())
         ]
+    def height(self):
+        return self.tree.height()

@@ -40,6 +40,7 @@ def main():
         print("4. Search for an exact section")
         print("5. Search by instructor")
         print("6. Switch between BST and AVL")
+        print("7. Display tree height")
         print("0. Exit")
 
         choice = input("Choose an option: ").strip()
@@ -72,6 +73,11 @@ def main():
         elif choice == "6":
             backend = "AVL" if backend == "BST" else "BST"
             print(f"Switched to {backend}.")
+
+        elif choice == "7":
+            print(f"{backend} tree height: {schedule.height()}")
+            print(f"CSV rows read: {schedule.rows_read}")
+            print(f"Unique courses stored: {len(schedule.all_courses())}")
 
         elif choice == "0":
             print("Goodbye.")
