@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>9648e56b-9751-4c83-a7ff-e8cf4c7f9c11</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>CourseScheduleTreesV2.py</StartupFile>
+    <StartupFile>main.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
@@ -21,7 +21,11 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="CourseScheduleTreesV2.py" />
+    <Compile Include="main.py" />
+    <Compile Include="schedule_item.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="courses_2023.csv" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
